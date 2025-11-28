@@ -41,11 +41,9 @@ export function formatLastActiveTime(timestamp: number): string {
 }
 
 export function formatTimestampToTime(timestamp: string | number): string {
-  // 检查参数类型并转换为数字
-  const numTimestamp = typeof timestamp === 'string' ? parseInt(timestamp, 10) : timestamp
-
   // 创建日期对象
-  const date = new Date(numTimestamp)
+  // 对于字符串（ISO 8601格式）或数字（毫秒时间戳），Date构造函数都能正确处理
+  const date = new Date(timestamp)
 
   // 格式化时间 HH:MM:SS
   const hours = date.getHours().toString().padStart(2, '0')
